@@ -2,7 +2,7 @@
 
 **Security-focused software engineer: detection tooling, DevSecOps CLIs and backend systems.** I build defensive security tools with public code, tests, CI and measured results, plus the backend systems underneath them. Go and Python.
 
-**Open to work:** Remote entry-level cybersecurity roles (security engineering, SOC analysis, application security, DevSecOps), full-time in the United States. Location: Georgia, USA. Email: [Ladesmith16@gmail.com](mailto:Ladesmith16@gmail.com)
+**Open to work:** Remote entry-level cybersecurity roles and internships (security engineering, SOC analysis, application security, DevSecOps). Location: Georgia, USA. Email: [Ladesmith16@gmail.com](mailto:Ladesmith16@gmail.com)
 
 ## Security engineering
 

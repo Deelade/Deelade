@@ -1,8 +1,8 @@
 # Oluwademilade Adekunle (Deelade)
 
-**Security-focused software engineer: detection tooling, DevSecOps CLIs and backend systems.** I build defensive security tools with public code, tests, CI and measured results, plus the backend systems underneath them. Go and Python.
+**Security-focused software engineer: detection tooling, network security CLIs, DevSecOps tools and backend systems.** I build defensive security tools with public code, tests, CI and measured results, plus the backend systems underneath them. Go and Python. 30 public projects.
 
-**Open to work:** Remote entry-level cybersecurity roles and internships (security engineering, SOC analysis, application security, DevSecOps). Location: Georgia, USA. Email: [Ladesmith16@gmail.com](mailto:Ladesmith16@gmail.com)
+**Open to work:** Remote entry-level cybersecurity roles and internships (security engineering, SOC analysis, network security, application security, DevSecOps). Location: Georgia, USA. Email: [Ladesmith16@gmail.com](mailto:Ladesmith16@gmail.com)
 
 ## Security engineering
 
@@ -18,7 +18,32 @@
 - **[DockGuard](https://github.com/Deelade/dockguard)** - Dockerfile security linter in Python: 16 rules for root users, unpinned and latest base images, secrets in ENV/ARG, curl-pipe-shell, sensitive copies and package cache cleanup, with text, JSON and SARIF 2.1.0 output. 319 tests; the four example Dockerfiles produce 27 findings (2 critical, 8 high, 5 medium, 12 low).
 - **[APIScan](https://github.com/Deelade/apiscan)** - OpenAPI and Swagger specification security auditor in Python: resolves local $ref chains and applies 14 rules for missing auth, credentials in query strings, plain HTTP servers and unsafe schemas, with text, JSON and SARIF 2.1.0 output. 267 tests; the four example specs produce 20 findings (1 critical, 8 high, 6 medium, 5 low) and the clean spec passes.
 
-## Selected engineering projects
+## Networking and infrastructure security
+
+- **[PCAPScope](https://github.com/Deelade/pcapscope)** - PCAP analyzer in Python: classic pcap parser, Ethernet/IPv4/IPv6/TCP/UDP/ICMP dissector and 13 rules for port scans, SYN scans, DNS tunnelling and cleartext credentials, with text and JSON output. 180 tests; clean capture 0 findings, port-scan capture 1 high, DNS-tunnel capture 1 high.
+- **[SubnetKit](https://github.com/Deelade/subnetkit)** - IPv4/IPv6 subnet and VLSM planner in Python: `info`, `split`, `plan`, `overlaps`, `summarize` and `check` subcommands with 16 rules for common office, cloud and datacenter addressing mistakes. 283 tests; office example 9 findings, overlapping ranges example 4 findings, clean example 0.
+- **[IOSAudit](https://github.com/Deelade/iosaudit)** - Cisco IOS configuration auditor in Python: 15 rules for weak passwords and secrets, Telnet, missing SSH and AAA, open VTY lines and SNMP defaults, with text, JSON and SARIF 2.1.0 output. 282 tests; four example configs produce 31 findings (5 critical, 12 high, 13 medium, 1 low) and the clean config passes.
+- **[FwLint](https://github.com/Deelade/fwlint)** - Firewall rule auditor in Python: 15 rules for any-any rules, shadowed and duplicate rules, risky services, missing logging and weak defaults across iptables, nftables, pf and cloud security groups, with text, JSON and SARIF 2.1.0 output. 348 tests; four examples produce 29 findings (1 critical, 14 high, 9 medium, 5 low).
+- **[DNSGuard](https://github.com/Deelade/dnsguard)** - DNS and email-authentication posture auditor in Python: 22 rules for SPF, DKIM, DMARC, CAA, DNSSEC, MX and nameserver hygiene, with a 0-100 score, letter grade and concrete fixes. 311 tests; strong zone scores 100 (A) with 0 findings, weak-DKIM zone scores 49 (F) with 8 findings.
+- **[TLSAudit](https://github.com/Deelade/tlsaudit)** - TLS endpoint security auditor in Go: probes protocol versions and cipher suites, inspects certificate chains and applies 15 rules for weak TLS, expiry, hostname mismatch, key strength and HSTS, with text and JSON output. 115 test functions; demo self-signed server scores 70/100 (grade C) with 1 high and 1 medium finding.
+- **[FlowWatch](https://github.com/Deelade/flowwatch)** - Zeek conn.log flow analyzer in Python: 12 rules for port scans, beaconing, long connections, data exfiltration and policy violations, with text and JSON output. 176 tests; beacon-exfiltration sample produces 7 findings (1 critical, 3 high, 3 medium), port-scan sample 1 finding.
+- **[NmapReport](https://github.com/Deelade/nmapreport)** - Nmap XML report analyzer in Python: parses hosts, ports and services into a summary and applies 16 rules for exposed databases, remote access, legacy services and outdated banners. 247 tests; exposed-database example produces 18 findings (5 critical, 7 high, 4 medium, 2 low).
+
+## SOC, IR and forensics
+
+- **[IOCForge](https://github.com/Deelade/iocforge)** - IOC extractor and normalizer in Python: 13 rules for IPs, domains, URLs, hashes and email addresses, including defanged indicators, with text and JSON output. 267 tests; defanged-report example extracts 6 indicators and 7 findings, clean example 0 findings.
+- **[URLGuard](https://github.com/Deelade/urlguard)** - Phishing URL analyzer in Python: 18 rules for punycode, typosquatting, suspicious TLDs, credential keywords, IP hosts and URL shorteners. 296 tests; five suspicious URLs produce 18 findings (4 high, 13 medium, 1 low), clean list 0 findings.
+- **[FileTriage](https://github.com/Deelade/filetriage)** - Static file triage in Python: hashes, magic-byte type detection, Shannon entropy, ASCII and UTF-16 strings and 16 risk rules; reads bytes only and never executes files. 333 tests; `invoice.pdf.exe` scores entropy 7.9186 with 7 findings, clean example 0 findings.
+- **[FimWatch](https://github.com/Deelade/fimwatch)** - File integrity monitor in Python: SHA-256 baselines and `verify` with 10 rules for modified, added, removed, permission-changed, world-writable, hidden and setuid files. 242 tests; tampered demo produces 5 findings.
+- **[VulnTriage](https://github.com/Deelade/vulntriage)** - Vulnerability scan triage in Python: deduplicates scanner CSV rows, maps CVSS, exposure and known-exploited flags to a 0-100 priority score and applies 14 rules. 221 tests; internet-exposed sample produces 9 findings (top score 94), low-risk sample 0 findings.
+
+## Cloud, identity and supply chain
+
+- **[TFGuard](https://github.com/Deelade/tfguard)** - Terraform HCL security scanner in Python: 16 rules for public S3 buckets, open security groups, unencrypted disks and databases, wildcard IAM and hardcoded secrets, with text, JSON and SARIF 2.1.0 output. 251 tests; four examples produce 15 findings (5 critical, 4 high, 2 medium, 4 low), clean config 0 findings.
+- **[PassAudit](https://github.com/Deelade/passaudit)** - Offline password hygiene auditor in Python: 17 rules for weak and common passwords, reuse, username context, patterns and length; passwords are never printed. 224 tests; weak list of 8 accounts produces 21 findings (6 critical, 5 high, 5 medium, 5 low), strong list 0 findings.
+- **[DepAudit](https://github.com/Deelade/depaudit)** - Offline dependency and SBOM risk auditor in Python: parses requirements.txt, package.json, go.mod and CycloneDX JSON and applies 16 rules for unpinned, wildcard, insecure and copyleft dependencies. 291 tests; package.json example produces 14 findings (3 high, 10 medium, 1 low), clean example 0 findings.
+
+## Backend systems
 
 - **[RaftKV](https://github.com/Deelade/raftkv)** - Raft-replicated key-value store in Go: leader election, log replication, snapshots, linearizable reads and a three-node HTTP API. 29 race-tested functions; 1,055.5 PUT/s at 16 workers; 419 ms leader failover.
 - **[Shortlink API](https://github.com/Deelade/shortlink-api)** - FastAPI + PostgreSQL URL shortener with Argon2id passwords, hashed bearer tokens, rate limits, security headers and migrations. 41 tests; 292.3 redirect req/s at 40 concurrent users with 0 failures across 3,300 requests.
@@ -26,7 +51,7 @@
 
 ## Skills
 
-**Security:** secret scanning with regex + Shannon entropy, SARIF 2.1.0, Ed25519 manifest signing and verification, prompt-injection and Unicode threat scanning, Linux namespaces + seccomp sandboxing, MITRE ATT&CK mapping, blue-team log triage, email authentication (SPF, DKIM, DMARC) and phishing analysis, JWT analysis, Dockerfile hardening, OpenAPI security auditing, security headers (CSP, HSTS, cookie flags), TLS inspection, authorized network scanning, IAM policy analysis, tamper-evident audit logs.  
+**Security:** secret scanning with regex + Shannon entropy, SARIF 2.1.0, Ed25519 manifest signing and verification, prompt-injection and Unicode threat scanning, Linux namespaces + seccomp sandboxing, MITRE ATT&CK mapping, blue-team log triage, pcap and flow log analysis, subnetting and VLSM planning, Cisco IOS config review, firewall rule review, email authentication (SPF, DKIM, DMARC) and phishing analysis, DNS posture auditing, TLS inspection, JWT analysis, Dockerfile hardening, OpenAPI security auditing, Terraform scanning, IAM policy analysis, vulnerability triage, IOC extraction, static file triage, file integrity monitoring, password hygiene auditing, security headers (CSP, HSTS, cookie flags), authorized network scanning, tamper-evident audit logs.  
 **Languages:** Go, Python, TypeScript, JavaScript, SQL  
 **Systems and backend:** Raft, RESP2, REST APIs, FastAPI, PostgreSQL, SQLite, Redis, Docker, GitHub Actions
 
